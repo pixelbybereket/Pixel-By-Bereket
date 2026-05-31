@@ -14,7 +14,7 @@ ORDER_NAME, ORDER_PHONE, ORDER_TYPE, ORDER_LOCATION, ORDER_REQUIREMENTS, ORDER_Q
 
 
 async def prompt_name(update: Update, context: ContextTypes.DEFAULT_TYPE, text_prefix="", edit=False):
-    msg = f"{text_prefix}የ Nuhita Graphics የትዕዛዝ መስጫ ቅጽ\n\nለመጀመር እባክዎን የእርስዎን ወይም የድርጅትዎን ሙሉ ስም ያስገቡ："
+    msg = f"{text_prefix}የ Pixel By Bereket የትዕዛዝ መስጫ ቅጽ\n\nለመጀመር እባክዎን የእርስዎን ወይም የድርጅትዎን ሙሉ ስም ያስገቡ："
     kb = [[InlineKeyboardButton(
         "❌ Cancel Order", callback_data="order_cancel")]]
 
@@ -127,7 +127,7 @@ async def prompt_confirmation(update: Update, context: ContextTypes.DEFAULT_TYPE
         f"Location: {data.get('location', 'N/A')}\n"
         f"Details: {data.get('what_to_make')}\n"
         f"Quantity: {data.get('quantity')}\n\n"
-        "ይህ ትዕዛዝዎ በትክክል ተመዝግቦ ለ Nuhita Graphics ቡድን ይላክ?"
+        "ይህ ትዕዛዝዎ በትክክል ተመዝግቦ ለ Pixel By Bereket ቡድን ይላክ?"
     )
     kb = [
         [InlineKeyboardButton("✅ Confirm & Send Order",
@@ -299,7 +299,7 @@ async def order_confirmation(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
             # ለአድሚን የሚደርስ ፈጣን የትዕዛዝ ማሳወቂያ
             admin_alert = (
-                "🔔 Nuhamin አዲስ የትዕዛዝ መልዕክት ደርሷል! (New Order)\n\n"
+                "🔔 Pixel By Bereket አዲስ የትዕዛዝ መልዕክት ደርሷል! (New Order)\n\n"
                 f"Client Name: {data.get('client_name')}\n"
                 f"Phone Number: {data.get('phone_number')}\n"
                 f"Order Type: {data.get('order_type')}\n"

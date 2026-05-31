@@ -36,7 +36,7 @@ app = FastAPI()
 
 @app.get("/")
 def read_root():
-    return {"status": "alive", "bot": "Nuhita Graphics"}
+    return {"status": "alive", "bot": "Pixel By Bereket"}
 
 
 @app.head("/")
@@ -168,7 +168,7 @@ def main():
     application.add_handler(CallbackQueryHandler(
         handle_admin_callbacks, pattern="^(admin_verify_orders|v_nav_|v_close_|v_app_|v_rej_|admin_export_csv|back_to_admin_main)"))
 
-    print("🚀 Nuhita Graphics Bot is running with Web Server...")
+    print("🚀 Pixel By Bereket Graphics Bot is running with Web Server...")
     application.run_polling(close_loop=False, allowed_updates=Update.ALL_TYPES)
 
 

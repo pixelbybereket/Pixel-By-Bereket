@@ -77,7 +77,7 @@ async def category_chosen(update: Update, context: ContextTypes.DEFAULT_TYPE):
     category = query.data.replace("cat_", "")
     context.user_data["p_category"] = category
 
-    await query.message.reply_text("📸 **አሁን ደግሞ የሥራውን ፎቶ ወይም ቪዲዮ ይላኩሉኝ፦**\n_(ለማቋረጥ /cancel ማለት ይችላሉ)_")
+    await query.message.reply_text("📸 አሁን ደግሞ የሥራውን ፎቶ ወይም ቪዲዮ ይላኩሉኝ፦\n_(ለማቋረጥ /cancel ማለት ይችላሉ)_")
     return UPLOADING_MEDIA
 
 
@@ -272,7 +272,7 @@ async def show_verify_page(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     if not orders:
-        msg = "📥 በአሁኑ ሰዓት ምንም ያልተመረመረ (Pending) ትዕዛዝ የለም።"
+        msg = "📥 Pixel By Bereket በአሁኑ ሰዓት ምንም ያልተመረመረ (Pending) ትዕዛዝ የለም።"
         if query:
             await query.edit_message_text(msg, reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🔙 Back", callback_data="back_to_admin_main")]]))
         else:
@@ -354,7 +354,7 @@ async def handle_admin_callbacks(update: Update, context: ContextTypes.DEFAULT_T
                 "order_id", order_id).execute()
             order_data = db.table("orders").select("chat_id, what_to_make").eq(
                 "order_id", order_id).execute().data[0]
-            user_msg = f"🎉 ሰላም፣ በትዕዛዝ ቅጽዎ ላይ የቀረበው የ **'{order_data['what_to_make']}'** ስራ ፍላጎት በአድሚን **{new_status}** ሆኗል።" if new_status == "Approved" else f"❌ ይቅርታ፣ በትዕዛዝ ቅጽዎ ላይ የቀረበው የ **'{order_data['what_to_make']}'** ስራ ጥያቄ በአድሚን **ውድቅ (Rejected)** ተደርጓል።"
+            user_msg = f"🎉 ሰላም፣ በትዕዛዝ ቅጽዎ ላይ የቀረበው የ '{order_data['what_to_make']}' ስራ ፍላጎት በአድሚን {new_status} ሆኗል።" if new_status == "Approved" else f"❌ ይቅርታ፣ በትዕዛዝ ቅጽዎ ላይ የቀረበው የ '{order_data['what_to_make']}' ስራ ጥያቄ በአድሚን ውድቅ (Rejected) ተደርጓል።"
             await context.bot.send_message(chat_id=order_data['chat_id'], text=user_msg)
         except Exception:
             pass
@@ -384,7 +384,7 @@ async def handle_admin_callbacks(update: Update, context: ContextTypes.DEFAULT_T
 async def broadcast_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not is_admin(update.effective_chat.id):
         return ConversationHandler.END
-    await update.message.reply_text("📢 **ማሰራጨት የሚፈልጉትን መልዕክት አሁን ይላኩ።**\n_(ፎቶ፣ ቪዲዮ ወይም ፅሁፍ መላክ ይችላሉ፤ ለማቋረጥ /cancel ይበሉ)_")
+    await update.message.reply_text("📢 ማሰራጨት የሚፈልጉትን መልዕክት አሁን ይላኩ።\n_(ፎቶ፣ ቪዲዮ ወይም ፅሁፍ መላክ ይችላሉ፤ ለማቋረጥ /cancel ይበሉ)_")
     return BROADCAST_WAITING
 
 
@@ -393,7 +393,7 @@ async def broadcast_start_btn(update: Update, context: ContextTypes.DEFAULT_TYPE
     await query.answer()
     if not is_admin(update.effective_chat.id):
         return ConversationHandler.END
-    await context.bot.send_message(chat_id=update.effective_chat.id, text="📢 **ማሰራጨት የሚፈልጉትን መልዕክት አሁን ይላኩ።**\n_(ለማቋረጥ /cancel ይበሉ)_")
+    await context.bot.send_message(chat_id=update.effective_chat.id, text="📢 ማሰራጨት የሚፈልጉትን መልዕክት አሁን ይላኩ።\n_(ለማቋረጥ /cancel ይበሉ)_")
     return BROADCAST_WAITING
 
 
@@ -418,7 +418,7 @@ async def receive_broadcast_message(update: Update, context: ContextTypes.DEFAUL
         except Exception:
             pass
 
-    await update.message.reply_text(f"📢 ማሰራጨቱ ተጠናቋል።\n✅ በተሳካ ሁኔታ የደረሳቸው፦ **{success_count}/{len(users)}**")
+    await update.message.reply_text(f"📢 ማሰራጨቱ ተጠናቋል።\n✅ በተሳካ ሁኔታ የደረሳቸው፦ {success_count}/{len(users)}**")
     return ConversationHandler.END
 
 

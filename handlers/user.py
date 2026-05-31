@@ -42,7 +42,7 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         print(f"Error saving user: {e}")
 
     welcome_text = (
-        "✨ **Welcome to Nuhita Graphics Portfolio Bot!** ✨\n\n"
+        "✨ **Welcome to Pixel By Bereket Portfolio Bot!** ✨\n\n"
         "የፈጠራ እና የዲጂታል መፍትሄዎች ማዕከል። እዚህ አዳዲስ የዲዛይን ስራዎቻችንን ማየት፣ "
         "ትዕዛዝ ማስተናገድ እና እኛን ማግኘት ይችላሉ።"
     )
@@ -55,7 +55,7 @@ async def handle_static_buttons(update: Update, context: ContextTypes.DEFAULT_TY
 
     if query.data == "user_main_menu":
         welcome_text = (
-            "✨ **Welcome to Nuhita Graphics Portfolio Bot!** ✨\n\n"
+            "✨ **Welcome to Pixel By Bereket Portfolio Bot!** ✨\n\n"
             "የፈጠራ እና የዲጂታል መፍትሄዎች ማዕከል። እዚህ አዳዲስ የዲዛይን ስራዎቻችንን ማየት፣ "
             "ትዕዛዝ ማስተናገድ እና እኛን ማግኘት ይችላሉ።"
         )
@@ -81,7 +81,7 @@ async def handle_static_buttons(update: Update, context: ContextTypes.DEFAULT_TY
 
     elif query.data == "user_about":
         about_text = (
-            "ℹ️ **About Nuhita Graphics (ስለ Nuhita Graphics):**\n\n"
+            "ℹ️ **About Pixel By Bereket (ስለ Pixel By Bereket):**\n\n"
             "እኛ ዲዛይንን ከቢዝነስ እይታ ጋር አቆራኝተን የምንሰራ የፈጠራ ባለሙያዎች ነን። "
             "ስራዎቻችን ዝም ብለው የሚያምሩ ብቻ ሳይሆኑ ለድርጅትዎ ሽያጭ እና እድገት እሴት የሚጨምሩ "
             "(Business-Minded Designs) ናቸው። አብረን ስለሰራን ደስ ብሎናል።"
